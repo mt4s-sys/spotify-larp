@@ -28,7 +28,7 @@
         <!-- Launch screen: same background as the app (no black-to-grey flash). -->
         <item name="android:windowBackground">@color/app_background</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/app_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_icon</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_icon_animated</item>
 
         <!-- Light status bar icons (white icons on dark background) -->
         <item name="android:windowLightStatusBar">false</item>

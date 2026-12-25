@@ -60,16 +60,18 @@ fun SupporterBadge(modifier: Modifier = Modifier) {
     )
 }
 
-private fun accentName(a: Accent) = when (a) {
+private fun accentName(a: Accent): Int = when (a) {
     Accent.GREEN -> R.string.color_green
+    Accent.LIME -> R.string.color_lime
     Accent.BLUE -> R.string.color_blue
     Accent.PURPLE -> R.string.color_purple
     Accent.PINK -> R.string.color_pink
     Accent.ORANGE -> R.string.color_orange
 }
 
-private fun iconMark(a: Accent) = when (a) {
+private fun iconMark(a: Accent): Int = when (a) {
     Accent.GREEN -> R.drawable.ic_launcher_foreground
+    Accent.LIME -> R.drawable.ic_launcher_foreground
     Accent.BLUE -> R.drawable.ic_launcher_foreground_blue
     Accent.PURPLE -> R.drawable.ic_launcher_foreground_purple
     Accent.PINK -> R.drawable.ic_launcher_foreground_pink

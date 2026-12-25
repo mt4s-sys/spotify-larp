@@ -1,7 +1,7 @@
 package com.music.spotui.data.preferences
 
 /*
- * The app's look: Classic (today's) or Immersive, picked during the onboarding.
+ * The app's look: the Larp look (IMMERSIVE, default) or Classic, picked during the onboarding.
  */
 
 import android.content.Context
@@ -9,12 +9,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** The two looks. [CLASSIC] is the default, so nothing changes for anyone who has not chosen. */
+/** The two looks. [IMMERSIVE] (the Larp look) is the default; [CLASSIC] stays as a fallback option. */
 enum class Look {
     CLASSIC, IMMERSIVE;
 
     companion object {
-        fun of(name: String?): Look = entries.firstOrNull { it.name == name } ?: CLASSIC
+        fun of(name: String?): Look = entries.firstOrNull { it.name == name } ?: IMMERSIVE
     }
 }
 
@@ -23,9 +23,20 @@ object LookPref {
     private const val KEY = "look"
     private const val KEY_CHOSEN = "look_chosen"
     private const val KEY_OFFERED = "look_offered"
+    /** One-time migration of the 1.0.0-br.2 Larp look: lands everyone on it once. */
+    private const val KEY_LARP_MIGRATED = "look_larp_default"
+
+    private fun initialLook(c: Context): Look {
+        val p = prefs(c)
+        if (!p.getBoolean(KEY_LARP_MIGRATED, false)) {
+            p.edit().putBoolean(KEY_LARP_MIGRATED, true).putString(KEY, Look.IMMERSIVE.name).apply()
+            return Look.IMMERSIVE
+        }
+        return Look.of(p.getString(KEY, null))
+    }
 
     /** The chosen look, as Compose state: everything reading it redraws when it changes. */
-    var look by mutableStateOf(Look.of(prefs(com.music.spotui.di.Graph.app).getString(KEY, null)))
+    var look by mutableStateOf(initialLook(com.music.spotui.di.Graph.app))
         private set
 
     fun set(c: Context, value: Look) {

@@ -43,11 +43,39 @@ private val weights = listOf(400, 500, 600, 700, 800)
 private val interText = FontFamily(weights.map { inter(it, 14f) })
 private val interDisplay = FontFamily(weights.map { inter(it, 32f) })
 
+/**
+ * Spotify Larp look: Sora (SIL Open Font License 1.1, licenses/Sora-OFL.txt) for titles, the
+ * player's title and the lyrics, Manrope (licenses/Manrope-OFL.txt) for body text, captions and
+ * buttons. Both are variable fonts driven through their "wght" axis.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private fun sora(weight: Int) = Font(
+    R.font.sora,
+    weight = FontWeight(weight),
+    variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
+        androidx.compose.ui.text.font.FontVariation.weight(weight),
+    ),
+)
+
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private fun manrope(weight: Int) = Font(
+    R.font.app_sans,
+    weight = FontWeight(weight),
+    variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
+        androidx.compose.ui.text.font.FontVariation.weight(weight),
+    ),
+)
+
+private val soraWeights = listOf(400, 500, 600, 700, 800)
+private val manropeWeights = listOf(400, 500, 600, 700, 800)
+private val ownSansFamily = FontFamily(manropeWeights.map { manrope(it) })
+private val ownDisplayFamily = FontFamily(soraWeights.map { sora(it) })
+
 /** Body text, captions, buttons (the phone's system font when chosen in the settings: AppFontPref). */
-val ImmersiveSans: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else interText
+val ImmersiveSans: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else ownSansFamily
 
 /** Titles, the player's title and the lyrics (20sp and up); the system font as [ImmersiveSans]. */
-val ImmersiveDisplay: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else interDisplay
+val ImmersiveDisplay: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else ownDisplayFamily
 
 /**
  * The phone's "Remove animations" setting, read once at the root (see App) for both looks.

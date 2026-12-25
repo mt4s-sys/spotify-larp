@@ -44,6 +44,7 @@ object SupportReminder {
     /** A thank-you colour: the app's accent, and the app icon's bars. */
     enum class Accent(val key: String, val color: Color) {
         GREEN("green", Color(0xFF1ED760)),
+        LIME("lime", Color(0xFFC8F135)),
         BLUE("blue", Color(0xFF509BF5)),
         PURPLE("purple", Color(0xFFAF7AF6)),
         PINK("pink", Color(0xFFF573A0)),
@@ -58,7 +59,7 @@ object SupportReminder {
     var classicAccent by mutableStateOf(Accent.GREEN)
         private set
     /** The accent chosen for the Immersive look. */
-    var immersiveAccent by mutableStateOf(Accent.GREEN)
+    var immersiveAccent by mutableStateOf(Accent.LIME)
         private set
     /** A colour was picked for Immersive (green is also the default): the look has its own default accent until then. */
     var immersiveAccentChosen by mutableStateOf(false)
@@ -98,7 +99,7 @@ object SupportReminder {
             p.edit().putString(KEY_ACCENT_CLASSIC, old).putString(KEY_ACCENT_IMMERSIVE, old).apply()
         }
         classicAccent = Accent.entries.firstOrNull { it.key == p.getString(KEY_ACCENT_CLASSIC, "green") } ?: Accent.GREEN
-        immersiveAccent = Accent.entries.firstOrNull { it.key == p.getString(KEY_ACCENT_IMMERSIVE, "green") } ?: Accent.GREEN
+        immersiveAccent = Accent.entries.firstOrNull { it.key == p.getString(KEY_ACCENT_IMMERSIVE, "lime") } ?: Accent.LIME
         immersiveAccentChosen = p.contains(KEY_ACCENT_IMMERSIVE)
         icon = Accent.entries.firstOrNull { it.key == p.getString("icon", "green") } ?: Accent.GREEN
     }

@@ -23,26 +23,31 @@ object Immersive {
     // Colours.
     /** Black, or an extension's look background (unless the AMOLED setting is on). */
     val Page: Color get() = if (app.myspoti.power.EnergySettings.oledBlack) Color.Black
-        else com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.BACKGROUND) ?: Color.Black
-    val Raised: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE) ?: Color(0xFF1C1C1E)
+        else com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.BACKGROUND) ?: Color(0xFF0B100D)
+    val Raised: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE) ?: Color(0xFF16221B)
     val Separator = Color.White.copy(alpha = 0.10f)
     val Text = Color.White
     val TextSecondary = Color.White.copy(alpha = 0.60f)
     val TextTertiary = Color.White.copy(alpha = 0.38f)
-    /** The look's own pink until an Immersive accent colour is chosen in Settings, then that colour (links, the selected tab, toggles). */
+    /** Larp lime until another accent colour is chosen in Settings, then that colour (links, the selected tab, toggles). */
     val Accent: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.ACCENT)
-        ?: com.music.spotui.data.api.SupportReminder.run { if (immersiveAccentChosen) immersiveAccent.color else Color(0xFFFF4F7B) }
-    val GlassFill = Color(0xFF2C2C34).copy(alpha = 0.88f)
-    val GlassEdge = Color.White.copy(alpha = 0.12f)
+        ?: com.music.spotui.data.api.SupportReminder.accentOf(com.music.spotui.data.preferences.Look.IMMERSIVE).color
+    /** The signature lime-to-yellow gradient of the Larp look. */
+    val AccentLime = Color(0xFFC8F135)
+    val AccentYellow = Color(0xFFFFE24A)
+    val AccentGradient: androidx.compose.ui.graphics.Brush
+        get() = androidx.compose.ui.graphics.Brush.linearGradient(listOf(AccentLime, AccentYellow))
+    val GlassFill = Color(0xFF1B2A22).copy(alpha = 0.90f)
+    val GlassEdge = Color(0xFFC8F135).copy(alpha = 0.16f)
     /** The red of a destructive swipe, menu entry or confirmation (Leave, Remove, an error). */
     val Destructive = Color(0xFFFF453A)
 
     // Shapes.
-    val CoverSmall: Shape = RoundedCornerShape(6.dp)
-    val CoverMedium: Shape = RoundedCornerShape(10.dp)
-    val CoverLarge: Shape = RoundedCornerShape(14.dp)
-    val Card: Shape = RoundedCornerShape(14.dp)
-    val Button: Shape = RoundedCornerShape(14.dp)
+    val CoverSmall: Shape = RoundedCornerShape(10.dp)
+    val CoverMedium: Shape = RoundedCornerShape(16.dp)
+    val CoverLarge: Shape = RoundedCornerShape(22.dp)
+    val Card: Shape = RoundedCornerShape(24.dp)
+    val Button: Shape = RoundedCornerShape(22.dp)
 
     // Type (Inter, or the phone's system font when chosen in the settings: AppFontPref).
     private class Type(val sans: androidx.compose.ui.text.font.FontFamily, display: androidx.compose.ui.text.font.FontFamily) {
