@@ -3,7 +3,7 @@
 Player de música para Android com a sua conta do Spotify. Visual próprio "Larp", em pt-BR,
 sem anúncios e sem doações.
 
-> Projeto pessoal, não oficial e sem vínculo com o Spotify. O nome é brincadeira.
+> Projeto pessoal, não oficial e sem vínculo com o Spotify.
 
 ## O que tem
 
