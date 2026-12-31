@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B100D"/>
+      <stop offset="1" stop-color="#111C14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 40) rotate(130) scale(360 260)">
+      <stop stop-color="#C8F135" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#C8F135" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#C8F135"/>
+      <stop offset="1" stop-color="#F2E85C"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="88" cy="130" r="54"/></clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="258" rx="26" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="258" rx="26" stroke="#C8F135" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="1" y="1" width="1198" height="258" rx="26" fill="url(#glow)"/>
+
+  <!-- Disco com ondas -->
+  <circle cx="88" cy="130" r="54" fill="url(#lime)"/>
+  <g clip-path="url(#disc)" stroke="#0B100D" stroke-width="6" stroke-linecap="round">
+    <path d="M40 104 C 54 92, 68 116, 82 104 S 110 92, 124 104 S 136 112, 142 106"/>
+    <path d="M40 130 C 54 118, 68 142, 82 130 S 110 118, 124 130 S 136 138, 142 132"/>
+    <path d="M40 156 C 54 144, 68 168, 82 156 S 110 144, 124 156 S 136 164, 142 158"/>
+  </g>
+  <circle cx="88" cy="130" r="54" stroke="#0B100D" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Texto -->
+  <text x="176" y="118" font-family="Sora, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1" fill="#F4F8F0">Spotify <tspan fill="url(#lime)">Larp</tspan></text>
+  <text x="178" y="156" font-family="Manrope, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="500" fill="#A9B8AC">Player de música para Android • visual próprio • pt-BR completo</text>
+
+  <!-- Pills -->
+  <g font-family="Manrope, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">
+    <rect x="178" y="184" width="88" height="32" rx="16" fill="#C8F135" fill-opacity="0.10" stroke="#C8F135" stroke-opacity="0.45"/>
+    <text x="222" y="205" text-anchor="middle" fill="#D6F65A">KOTLIN</text>
+    <rect x="276" y="184" width="96" height="32" rx="16" fill="#C8F135" fill-opacity="0.10" stroke="#C8F135" stroke-opacity="0.45"/>
+    <text x="324" y="205" text-anchor="middle" fill="#D6F65A">ANDROID</text>
+    <rect x="382" y="184" width="78" height="32" rx="16" fill="#C8F135" fill-opacity="0.10" stroke="#C8F135" stroke-opacity="0.45"/>
+    <text x="421" y="205" text-anchor="middle" fill="#D6F65A">GPL-3.0</text>
+    <rect x="470" y="184" width="126" height="32" rx="16" fill="#C8F135" fill-opacity="0.10" stroke="#C8F135" stroke-opacity="0.45"/>
+    <text x="533" y="205" text-anchor="middle" fill="#D6F65A">SEM ANÚNCIOS</text>
+  </g>
+
+  <!-- Equalizador -->
+  <g fill="url(#lime)">
+    <rect x="886" y="164" width="14" height="42" rx="7" opacity="0.35"/>
+    <rect x="912" y="132" width="14" height="74" rx="7" opacity="0.55"/>
+    <rect x="938" y="94" width="14" height="112" rx="7" opacity="0.85"/>
+    <rect x="964" y="58" width="14" height="148" rx="7"/>
+    <rect x="990" y="104" width="14" height="102" rx="7" opacity="0.85"/>
+    <rect x="1016" y="76" width="14" height="130" rx="7"/>
+    <rect x="1042" y="122" width="14" height="84" rx="7" opacity="0.7"/>
+    <rect x="1068" y="90" width="14" height="116" rx="7" opacity="0.9"/>
+    <rect x="1094" y="146" width="14" height="60" rx="7" opacity="0.45"/>
+  </g>
+  <g fill="#C8F135" opacity="0.55">
+    <circle cx="938" cy="70" r="2.5"/>
+    <circle cx="998" cy="80" r="2"/>
+    <circle cx="1060" cy="60" r="2.5"/>
+  </g>
+</svg>

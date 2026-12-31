@@ -1,4 +1,14 @@
-# Spotify Larp
+<p align="center">
+  <img src="docs/brand/larp-banner.svg" alt="Spotify Larp — player de música para Android com visual próprio e pt-BR completo" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ANDROID-ARM64--V8A-0b100d?style=for-the-badge&logo=android&logoColor=c8f135" alt="Android arm64-v8a">
+  <img src="https://img.shields.io/badge/KOTLIN-0b100d?style=for-the-badge&logo=kotlin&logoColor=7f52ff" alt="Kotlin">
+  <img src="https://img.shields.io/badge/GPL--3.0-0b100d?style=for-the-badge&logo=gnu&logoColor=c8f135" alt="GPL-3.0">
+  <img src="https://img.shields.io/badge/PT--BR-0b100d?style=for-the-badge&logo=googletranslate&logoColor=c8f135" alt="pt-BR">
+  <img src="https://img.shields.io/github/v/release/mt4s-sys/spotify-larp?style=for-the-badge&label=RELEASE&labelColor=0b100d&color=0b100d&logo=github&logoColor=c8f135" alt="Última release">
+</p>
 
 Player de música para Android com a sua conta do Spotify. Visual próprio "Larp", em pt-BR,
 sem anúncios e sem doações.
